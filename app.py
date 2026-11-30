@@ -216,5 +216,4 @@ if uploaded_file is not None:
                 width=220
             )
 
-        # -------------------------------
-        # HE
+        
