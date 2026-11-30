@@ -1,4 +1,3 @@
-
 import os
 import streamlit as st
 import numpy as np
@@ -16,6 +15,7 @@ st.set_page_config(
 )
 
 st.title("🌕 AI Lunar Landing Zone Safety Analyzer")
+
 st.write(
     "Upload a lunar surface image to analyze "
     "the landing zone using MobileNetV2."
@@ -64,6 +64,9 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 
     try:
+        # -------------------------------
+        # READ IMAGE
+        # -------------------------------
         image = Image.open(uploaded_file).convert("RGB")
         img_array = np.array(image)
 
@@ -95,10 +98,11 @@ if uploaded_file is not None:
 
             score = float(prediction[0][0])
 
-        # Labels:
+        # -------------------------------
+        # CLASSIFICATION
         # 0 = SAFE
         # 1 = HAZARDOUS
-
+        # -------------------------------
         if score >= 0.5:
 
             landing_zone = "HAZARDOUS"
@@ -216,4 +220,11 @@ if uploaded_file is not None:
                 width=220
             )
 
-        
+        st.caption(
+            "Note: This heatmap is a grayscale-based "
+            "visualization. It is not a direct measurement "
+            "of landing risk or a CNN Grad-CAM explanation."
+        )
+
+    except Exception as e:
+        st.error(f"Image processing error: {e}")
