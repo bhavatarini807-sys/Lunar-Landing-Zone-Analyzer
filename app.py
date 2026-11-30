@@ -61,19 +61,19 @@ uploaded_file = st.file_uploader(
     ]
 )
 
+# -------------------------------
+# DECISION THRESHOLD
+# -------------------------------
+THRESHOLD = 0.64
+
 if uploaded_file is not None:
 
     try:
-        # -------------------------------
         # READ IMAGE
-        # -------------------------------
         image = Image.open(uploaded_file).convert("RGB")
         img_array = np.array(image)
 
-        # -------------------------------
         # IMAGE PREPROCESSING
-        # Same as MobileNetV2 training
-        # -------------------------------
         resized_img = cv2.resize(
             img_array,
             (224, 224)
@@ -86,9 +86,7 @@ if uploaded_file is not None:
             axis=0
         )
 
-        # -------------------------------
         # MODEL PREDICTION
-        # -------------------------------
         with st.spinner("Analyzing lunar surface..."):
 
             prediction = model.predict(
@@ -98,12 +96,8 @@ if uploaded_file is not None:
 
             score = float(prediction[0][0])
 
-        # -------------------------------
         # CLASSIFICATION
-        # 0 = SAFE
-        # 1 = HAZARDOUS
-        # -------------------------------
-        if score >= 0.5:
+        if score >= THRESHOLD:
 
             landing_zone = "HAZARDOUS"
 
@@ -120,9 +114,7 @@ if uploaded_file is not None:
                 "FURTHER CHECKS NEEDED"
             )
 
-        # -------------------------------
         # ANALYSIS RESULTS
-        # -------------------------------
         st.subheader("Analysis Results")
 
         if landing_zone == "SAFE":
@@ -132,13 +124,10 @@ if uploaded_file is not None:
             st.error("Landing Zone: HAZARDOUS")
 
         st.write(f"**Prediction Score:** {score:.4f}")
-        st.write("**Decision Threshold:** 0.50")
+        st.write(f"**Decision Threshold:** {THRESHOLD:.2f}")
         st.write(f"**Recommendation:** {recommendation}")
 
-        # -------------------------------
         # TERRAIN HEATMAP
-        # Visualization only
-        # -------------------------------
         gray = cv2.cvtColor(
             img_array,
             cv2.COLOR_RGB2GRAY
@@ -188,14 +177,13 @@ if uploaded_file is not None:
             0
         )
 
-        # -------------------------------
         # DISPLAY IMAGES
-        # -------------------------------
+        st.subheader("Image Visualization")
+
         col1, col2, col3 = st.columns(3)
 
         with col1:
             st.subheader("Input Image")
-
             st.image(
                 img_array,
                 caption="Original Lunar Image",
@@ -204,7 +192,6 @@ if uploaded_file is not None:
 
         with col2:
             st.subheader("Terrain Heatmap")
-
             st.image(
                 heatmap_color,
                 caption="Heatmap Visualization",
@@ -213,7 +200,6 @@ if uploaded_file is not None:
 
         with col3:
             st.subheader("Overlay Output")
-
             st.image(
                 overlay,
                 caption="Image + Heatmap",
