@@ -48,7 +48,7 @@ if model is None:
     )
     st.stop()
 
-st.success("MobileNetV2 model loaded successfully!")
+
 
 # -------------------------------
 # IMAGE UPLOAD
@@ -97,7 +97,7 @@ if uploaded_file is not None:
             score = float(prediction[0][0])
 
         # CLASSIFICATION
-        if score >= THRESHOLD:
+        if score <= THRESHOLD:
 
             landing_zone = "HAZARDOUS"
 
