@@ -18,7 +18,7 @@ st.title("🌕 AI Lunar Landing Zone Safety Analyzer")
 
 st.write(
     "Upload a lunar surface image to analyze "
-    "the landing zone using MobileNetV2."
+    "the landing zone ."
 )
 
 # -------------------------------
